@@ -1,0 +1,152 @@
+
+body {
+  
+  font-family: orbitron, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #222;
+  text-align: center;
+}
+
+header {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  padding: 30px 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 40px;
+}
+
+#intro{
+  background-color: rgba(255, 255, 255,);
+  margin:40px;
+  border-bottom: 2px solid rgba(255,255,255,0.4);
+}
+section {
+  background: rgba(255, 255, 255, 0.85);
+  margin: 40px auto;
+  width: 85%;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+section h2 {
+  color: #333;
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #667eea;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+section div {
+  background: linear-gradient(120deg, #d4fc79, #96e6a1);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+ section div:hover {
+  transform: scale(1.03);
+  background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+}
+
+section img {
+  width: 120px;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+button {
+  background: #667eea;
+  color: white;
+  padding: 10px 18px;
+  font-size: 16px;
+  border-radius: 8px;
+  
+}
+footer {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  color: white;
+  padding: 15px 10px;
+  font-size: 0.9em;
+  margin-top: 40px;
+  box-shadow: 0 -4px 8px rgba(0,0,0,0.3);
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+/* Arrange section divs inline */
+section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+section div {
+  width: 300px; /* adjust if needed */
+}
+/* --- make section children inline (paste this at the very end of your CSS) --- */
+section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* override any earlier width:90% so boxes become fixed/inline-ish */
+section > div {
+  flex: 0 1 300px;   /* base 300px, allowed to shrink on smaller screens */
+  width: auto;       /* ensure previous width rule doesn't force 90% */
+  margin: 0;         /* remove auto centering that breaks inline layout */
+  box-sizing: border-box;
+}
+
+/* small screens: let each box take full width */
+@media (max-width: 420px) {
+  section > div { flex: 0 1 100%; }
+}
+/* --- Put this at the BOTTOM of sty.css --- */
+/* Target each section by id so rule is specific and overrides earlier rules */
+#websites, #compilers, #yt, #apps {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  align-items: stretch;
+  padding: 16px 8px;
+}
+
+/* Make each card a fixed-ish column instead of full-width */
+#websites > div,
+#compilers > div,
+#yt > div,
+#apps > div {
+  flex: 0 1 300px !important;   /* base width 300px, will shrink on small screens */
+  width: auto !important;       /* override previous 90% width */
+  margin: 0 !important;         /* remove auto-centering */
+  box-sizing: border-box;
+}
+
+/* Responsive tweaks */
+@media (max-width: 800px) {
+  #websites > div,
+  #compilers > div,
+  #yt > div,
+  #apps > div 
+  
+}
+
+@media (max-width: 480px) {
+  #websites > div,
+  #compilers > div,
+  #yt > div,
+  #apps > div {
+    flex: 0 1 100% !important;
+  }
+}
